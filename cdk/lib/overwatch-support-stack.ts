@@ -74,6 +74,12 @@ export class OverwatchSupportStack extends ExtendedStack {
           resources: ['*'],
         },
         {
+          // Incident Commander's alert triage reads a database's status, storage and replica source.
+          sid: 'AllowDescribingDatabases',
+          actions: ['rds:DescribeDBInstances'],
+          resources: ['*'],
+        },
+        {
           sid: 'AllowESGet',
           actions: [
             'es:ListDomainNames',
