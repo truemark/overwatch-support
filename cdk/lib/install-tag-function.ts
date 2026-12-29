@@ -62,9 +62,13 @@ export class InstallTagFunction extends ExtendedNodejsFunction {
           service: ['ec2'],
           'resource-type': ['instance'],
           'changed-tag-keys': ['overwatch:install'],
+          tags: {
+            'overwatch:install': [{prefix: ''}],
+          },
         },
       },
-      description: 'Routes tag events to the Overwatch Install Tag Function',
+      description:
+        'Routes tag ADD/UPDATE events (not deletions) to the install handler',
     });
     tagRule.addTarget(target);
   }
