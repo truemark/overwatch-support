@@ -26,10 +26,10 @@ processors:
   batch/metrics:
     timeout: 60s
   filter:
+    error_mode: ignore
     metrics:
-      include:
-        match_type: strict
-        metric_names: [ecs.task.memory.reserved, ecs.task.memory.utilized, ecs.task.cpu.reserved, ecs.task.cpu.utilized, ecs.task.network.rate.rx, ecs.task.network.rate.tx, ecs.task.storage.read_bytes, ecs.task.storage.write_bytes, container.duration]
+      metric:
+        - not IsMatch(name, "^(ecs[.]task[.]memory[.]reserved|ecs[.]task[.]memory[.]utilized|ecs[.]task[.]cpu[.]reserved|ecs[.]task[.]cpu[.]utilized|ecs[.]task[.]network[.]rate[.]rx|ecs[.]task[.]network[.]rate[.]tx|ecs[.]task[.]storage[.]read_bytes|ecs[.]task[.]storage[.]write_bytes|container[.]duration)$")
   metricstransform:
     transforms:
       - include: ecs.task.memory.utilized
@@ -171,15 +171,13 @@ processors:
   filter/cw_exclude:
     error_mode: ignore
     metrics:
-      exclude:
-        match_type: regexp
-        metric_names:
-          - '^http\..*'
-          - '^kestrel\..*'
-          - '^aspnetcore\..*'
-          - '^dns\..*'
-          - '^process\..*'
-          - '^database_execute$'
+      metric:
+        - IsMatch(name, "^http[.].*")
+        - IsMatch(name, "^kestrel[.].*")
+        - IsMatch(name, "^aspnetcore[.].*")
+        - IsMatch(name, "^dns[.].*")
+        - IsMatch(name, "^process[.].*")
+        - IsMatch(name, "^database_execute$")
 exporters:
   awsxray:
     index_all_attributes: true
